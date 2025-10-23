@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="kor">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <input type="number" name="" id="search">
+    <input type="button" value="버튼" id="btn1">
+    <br></br:>
+    <span id="list11">검색결과</span>
+    <ul id="list"></ul>
+
+</body>
+<script>
+     const octoberAvgTemps = [
+        17.3, 16.8, 16.5, 16.0, 15.5, 15.2, 15.0,
+        14.8, 14.5, 14.3, 14.0, 13.8, 13.5, 13.3,
+        13.0, 12.8, 12.6, 12.5, 12.3, 12.1, 11.9,
+        11.7, 11.6, 11.5, 11.3, 11.2, 11.1, 11.0,
+        10.9, 10.8, 10.7
+    ];
+     document.getElementById('btn1').addEventListener('click', ()=>{
+                let ul=document.getElementById("list")
+                let items=ul.getElementsByTagName('li')
+                let text1 = document.getElementById('search').value
+                let test2 = octoberAvgTemps.map((tmp,i)=>({tmp,day:i+1}))
+                let resultlist=test2.filter(e=>(e.tmp<text1 && e.tmp>text1-1))
+                resultlist.forEach(h=>{
+                  let li=document.createElement("li")
+                  li.textContent=h.day+"일 날씨:"+h.tmp+"도"
+                  ul.appendChild(li)
+
+                 })
+             })
+</script>
+
+</html>
